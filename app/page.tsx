@@ -1,5 +1,7 @@
 import InquiryDesk from "@/components/InquiryDesk";
 import ContactUs from "@/components/ContactUs";
+import Orbital3DSim from "@/components/Orbital3DSim";
+import Jet3DSim from "@/components/Jet3DSim";
 
 export default function Home() {
   const launchVehicles = [
@@ -124,6 +126,9 @@ export default function Home() {
               government-backed launch vehicles.
             </p>
           </div>
+
+          <Orbital3DSim />
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {launchVehicles.map((v) => (
               <div key={v.name} className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 flex flex-col justify-between">
@@ -154,6 +159,9 @@ export default function Home() {
               across flagship ultra-long-range business jets.
             </p>
           </div>
+
+          <Jet3DSim />
+
           <div className="grid md:grid-cols-3 gap-5">
             {aviationFleet.map((j) => (
               <div key={j.model} className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
