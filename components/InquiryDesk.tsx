@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+const GOOGLE_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLScZumtLvMgY0epPqc41TJ4YMo1f3eGz0PGSsu2IqjU4EBpwOA/formResponse";
+
 export default function InquiryDesk() {
   const [vertical, setVertical] = useState<"launch" | "aviation">("launch");
   const [submitted, setSubmitted] = useState(false);
@@ -17,8 +20,31 @@ export default function InquiryDesk() {
     notes: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const body = new FormData();
+    body.append("entry.1394517077", form.name);                    // Principal
+    body.append("entry.1093607984", form.organization);            // Company
+    body.append("entry.1283412646", form.email);                   // Email
+    body.append("entry.1634583709", form.simplexOrHandle);         // Encrypted Handle
+    body.append("entry.2118867544", form.orbitOrRoute);            // Orbit (optional)
+    body.append("entry.658481195", form.massOrPax);                // Mass (optional)
+    body.append("entry.553764000", form.windowDate);               // Window (optional)
+    body.append("entry.1248057867", form.settlement);              // Settlement
+    body.append("entry.680112054", form.notes);                    // Notes
+
+    try {
+      await fetch(GOOGLE_FORM_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body,
+      });
+    } catch (err) {
+      console.error("Form submit error", err);
+    }
+
+    // Always show success screen (no-cors gives opaque response)
     setSubmitted(true);
   };
 
@@ -117,12 +143,14 @@ export default function InquiryDesk() {
               className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
             />
           </div>
+
+          {/* Target Orbit / Route — OPTIONAL for launch */}
           <div>
             <label className="block text-xs text-slate-400 mb-1">
-              {vertical === "launch" ? "Target Orbit & Inclination *" : "Departure → Arrival ICAO / City Pair *"}
+              {vertical === "launch" ? "Target Orbit & Inclination" : "Departure → Arrival ICAO / City Pair *"}
             </label>
             <input
-              required
+              required={vertical === "aviation"}
               type="text"
               placeholder={vertical === "launch" ? "e.g., 550 km SSO, 97.6° or GEO transfer" : "e.g., KTEB → VOBL or EGLL → RJTT"}
               value={form.orbitOrRoute}
@@ -130,12 +158,14 @@ export default function InquiryDesk() {
               className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
             />
           </div>
+
+          {/* Payload Mass / Aircraft — OPTIONAL for launch */}
           <div>
             <label className="block text-xs text-slate-400 mb-1">
-              {vertical === "launch" ? "Payload Mass (kg) & Interface *" : "Preferred Aircraft / Program *"}
+              {vertical === "launch" ? "Payload Mass (kg) & Interface" : "Preferred Aircraft / Program *"}
             </label>
             <input
-              required
+              required={vertical === "aviation"}
               type="text"
               placeholder={vertical === "launch" ? "e.g., 240 kg, 15-inch ESPA ring" : "e.g., Gulfstream G700 / Global 7500 / 50-hr share"}
               value={form.massOrPax}
@@ -143,12 +173,14 @@ export default function InquiryDesk() {
               className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
             />
           </div>
+
+          {/* Launch Window / Date — OPTIONAL for launch */}
           <div>
             <label className="block text-xs text-slate-400 mb-1">
-              {vertical === "launch" ? "Target Launch Window (Quarter / Year) *" : "Target Departure Date & Pax Count *"}
+              {vertical === "launch" ? "Target Launch Window (Quarter / Year)" : "Target Departure Date & Pax Count *"}
             </label>
             <input
-              required
+              required={vertical === "aviation"}
               type="text"
               placeholder={vertical === "launch" ? "e.g., Q3 2027" : "e.g., 2027-02-15 · 8 Pax"}
               value={form.windowDate}
@@ -156,6 +188,7 @@ export default function InquiryDesk() {
               className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
             />
           </div>
+
           <div>
             <label className="block text-xs text-slate-400 mb-1">Preferred Settlement Rail *</label>
             <select
@@ -170,6 +203,7 @@ export default function InquiryDesk() {
               <option>Fiat USD — International SWIFT Wire</option>
             </select>
           </div>
+
           <div className="md:col-span-2">
             <label className="block text-xs text-slate-400 mb-1">Mission / Flight Specifications</label>
             <textarea
@@ -180,6 +214,7 @@ export default function InquiryDesk() {
               className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
             />
           </div>
+
           <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
             <span className="text-xs text-slate-500">
               All inquiries handled under strict bilateral confidentiality. Counterparty directory remains offline.
