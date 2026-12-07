@@ -209,7 +209,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-slate-800 py-8 px-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Aeonic Space &amp; Aviation Brokerage · aeonic.space · Contact: sales@spacenet.network
+        © 2026 Aeonic Space &amp; Aviation Brokerage · aeonic.space · Contact: sales@spacenet.network
       </footer>
     </div>
   );
