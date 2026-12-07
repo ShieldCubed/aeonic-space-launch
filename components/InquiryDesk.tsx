@@ -37,7 +37,7 @@ export default function InquiryDesk() {
               vertical === "launch" ? "bg-sky-500 text-slate-950" : "text-slate-400 hover:text-white"
             }`}
           >
-            Orbital Launch (100kg+)
+            Orbital Launch (100kg+ to 5 ton+)
           </button>
           <button
             type="button"

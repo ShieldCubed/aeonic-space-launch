@@ -9,35 +9,35 @@ export default function Home() {
       name: "Falcon 9 & Falcon Heavy",
       operator: "SpaceX",
       orbits: "LEO · SSO · GTO / GEO",
-      payload: "100 kg+ rideshare ports & dedicated missions",
-      note: "High-cadence Transporter / Bandwagon SSO & mid-inclination manifests plus GTO/GEO capacity.",
+      payload: "100 kg+ to 5 ton+ (rideshare ports & dedicated missions)",
+      note: "High-cadence Transporter / Bandwagon SSO & mid-inclination manifests plus multi-ton GTO/GEO capacity.",
     },
     {
       name: "Electron & Neutron",
       operator: "Rocket Lab",
       orbits: "LEO · SSO · Deep Space / GEO-capable",
-      payload: "100 kg+ (Electron up to ~300 kg LEO; Neutron medium-lift)",
-      note: "Precision orbital insertion and responsive dedicated launch scheduling.",
+      payload: "100 kg+ to 5 ton+ class (Electron smallsat; Neutron medium-lift)",
+      note: "Precision orbital insertion and dedicated medium-lift launch scheduling.",
     },
     {
       name: "Vulcan Centaur",
       operator: "United Launch Alliance (ULA)",
       orbits: "LEO · SSO · Direct GEO",
-      payload: "100 kg+ secondary & multi-ton primary",
+      payload: "100 kg+ to 5 ton+ secondary & dedicated primary",
       note: "High-energy Centaur V upper stage for direct Geostationary Orbit insertion.",
     },
     {
       name: "Ariane 6",
       operator: "Arianespace",
       orbits: "LEO · SSO · GTO / GEO",
-      payload: "100 kg+ multi-payload dispenser & dedicated",
+      payload: "100 kg+ to 5 ton+ multi-payload dispenser & dedicated",
       note: "European heavy-lift access with restartable Vinci upper stage.",
     },
     {
       name: "LVM3 · PSLV · SSLV",
       operator: "ISRO / NSIL",
       orbits: "LEO · SSO · GTO / GEO",
-      payload: "100 kg+ commercial & dedicated",
+      payload: "100 kg+ to 5 ton+ commercial & dedicated",
       note: "Proven equatorial & sun-synchronous deployment from Satish Dhawan Space Centre.",
     },
   ];
@@ -45,19 +45,19 @@ export default function Home() {
   const aviationFleet = [
     {
       model: "Gulfstream G700",
-      range: "7,750 nm · Mach 0.935",
+      range: "7,750 nm (~14,353 km) · Mach 0.935",
       cabin: "Up to 5 living areas · Ultra-low cabin altitude",
       access: "On-Demand Charter · Fractional Jet Shares · Block Hours",
     },
     {
       model: "Bombardier Global 7500",
-      range: "7,700 nm · Mach 0.925",
+      range: "7,700 nm (~14,260 km) · Mach 0.925",
       cabin: "4 true living spaces · Full crew suite",
       access: "Global Charter · Fractional Ownership · Jet Cards",
     },
     {
       model: "Gulfstream G650ER / G800 Class",
-      range: "7,500 – 8,000 nm",
+      range: "7,500 – 8,000 nm (~13,890 – 14,816 km)",
       cabin: "Non-stop intercontinental NYC–DXB / LON–SIN / BLR–SFO",
       access: "Worldwide Fleet Sourcing via Tier-1 Operators (NetJets, VistaJet, Flexjet)",
     },
@@ -88,7 +88,7 @@ export default function Home() {
       <main className="flex-1 max-w-6xl mx-auto px-6 py-16 space-y-24">
         <section className="space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300 text-xs font-mono">
-            ORBITAL MANIFESTS (100 KG+) · ULTRA-LONG-RANGE AVIATION · MULTI-ASSET SETTLEMENT
+            ORBITAL MANIFESTS (100 KG+ TO 5 TON+) · ULTRA-LONG-RANGE AVIATION · MULTI-ASSET SETTLEMENT
           </div>
           <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-white max-w-4xl leading-tight">
             Global Brokerage for <span className="text-sky-400">Orbital Launch</span> &amp;{" "}
@@ -96,8 +96,8 @@ export default function Home() {
           </h1>
           <p className="text-slate-300 text-lg max-w-3xl leading-relaxed">
             Aeonic connects satellite operators, commercial/defense payload teams, and global principals with verified
-            100 kg+ launch capacity to LEO, SSO, and GEO—alongside Gulfstream G700 and Bombardier Global 7500 charters
-            and fractional jet shares.
+            100 kg+ to 5 ton+ launch capacity to LEO, SSO, and GEO—alongside Gulfstream G700 and Bombardier Global 7500
+            charters and fractional jet shares.
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <a
@@ -119,11 +119,11 @@ export default function Home() {
           <div className="border-b border-slate-800 pb-4">
             <span className="text-xs font-mono uppercase tracking-widest text-sky-400">Space Launch Brokerage</span>
             <h2 className="text-3xl font-semibold text-white mt-1">
-              100 kg+ Launch Vehicles — LEO, Sun-Synchronous &amp; GEO
+              100 kg+ to 5 ton+ Launch Vehicles — LEO, Sun-Synchronous &amp; GEO
             </h2>
             <p className="text-slate-400 text-sm mt-2 max-w-3xl">
-              Rideshare ports, ESPA-class deployments, and dedicated mission procurement across premier commercial and
-              government-backed launch vehicles.
+              Rideshare ports, ESPA-class deployments, and dedicated mission procurement from 100 kg+ to 5 ton+ across
+              premier commercial and government-backed launch vehicles.
             </p>
           </div>
 

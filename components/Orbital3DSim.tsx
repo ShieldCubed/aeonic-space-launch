@@ -293,7 +293,7 @@ export default function Orbital3DSim() {
         </div>
         <div className="rounded-lg bg-slate-950 border border-slate-800 p-3">
           <div className="text-slate-500">PAYLOAD CLASS</div>
-          <div className="text-sky-400 mt-0.5">100 kg+ Rideshare &amp; Dedicated</div>
+          <div className="text-sky-400 mt-0.5">100 kg+ to 5 ton+ Rideshare &amp; Dedicated</div>
         </div>
       </div>
     </div>

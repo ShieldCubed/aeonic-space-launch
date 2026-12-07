@@ -19,7 +19,7 @@ const JET_SPECS: Record<
 > = {
   G700: {
     name: "Gulfstream G700",
-    range: "7,750 nm @ Mach 0.85",
+    range: "7,750 nm (~14,353 km) @ Mach 0.85",
     speed: "Up to Mach 0.935",
     ceiling: "51,000 ft",
     samplePairs: "NYC → Tokyo · Bengaluru → London · Dubai → Sao Paulo",
@@ -29,7 +29,7 @@ const JET_SPECS: Record<
   },
   GLOBAL7500: {
     name: "Bombardier Global 7500",
-    range: "7,700 nm @ Mach 0.85",
+    range: "7,700 nm (~14,260 km) @ Mach 0.85",
     speed: "Up to Mach 0.925",
     ceiling: "51,000 ft",
     samplePairs: "Singapore → Los Angeles · London → Perth · Zurich → Riyadh",
@@ -148,7 +148,6 @@ export default function Jet3DSim() {
       const len = spec.fuselageLen;
       const span = spec.wingSpan;
 
-      // Subtle range-envelope ring around aircraft
       ctx.save();
       ctx.beginPath();
       for (let i = 0; i <= 64; i++) {
@@ -163,7 +162,6 @@ export default function Jet3DSim() {
       ctx.stroke();
       ctx.restore();
 
-      // Fuselage spine & rails (nose at +Z, tail at -Z)
       const nose: [number, number, number] = [0, -0.02, len * 0.65];
       const tail: [number, number, number] = [0, 0.04, -len * 0.65];
       drawLine3D(nose, tail, cx, cy, scale, spec.accent, 3);
@@ -192,7 +190,6 @@ export default function Jet3DSim() {
         drawLine3D(cornersAft[i], tail, cx, cy, scale, "rgba(148, 163, 184, 0.45)", 1.1);
       }
 
-      // Swept main wings
       const wingRootZ = len * 0.06;
       const wingTipZ = -len * 0.24;
       drawLine3D([0, 0.05, wingRootZ + 0.18], [span, 0.08, wingTipZ], cx, cy, scale, spec.accent, 2.5);
@@ -203,7 +200,6 @@ export default function Jet3DSim() {
       drawLine3D([-span, 0.08, wingTipZ], [-span * 0.92, 0.08, wingTipZ - 0.18], cx, cy, scale, spec.accent, 2);
       drawLine3D([-span * 0.92, 0.08, wingTipZ - 0.18], [0, 0.05, wingRootZ - 0.16], cx, cy, scale, spec.accent, 2);
 
-      // T-tail vertical & horizontal stabilizers
       const finTop: [number, number, number] = [0, -0.46, -len * 0.55];
       drawLine3D(tail, finTop, cx, cy, scale, "#e2e8f0", 2.2);
       drawLine3D([-0.42, -0.44, -len * 0.62], [0.42, -0.44, -len * 0.62], cx, cy, scale, "#e2e8f0", 2);
